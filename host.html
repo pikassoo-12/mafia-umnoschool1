@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAFIA — Кабинет ведущего</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="brand">УМНОШКОЛА | MAFIA</div>
+    <button id="soundToggle" class="sound-toggle">
+    🔇 Звук выключен
+</button>
+<button id="logoutHost" class="logout-button">
+    Выйти из аккаунта
+</button>
+    <a href="index.html" class="back-link">← На главную</a>
+</header>
+
+
+<section id="loginPanel" class="login-panel">
+
+    <div class="login-card">
+
+        <div class="eyebrow">СЕКРЕТНЫЙ ДОСТУП</div>
+
+        <div class="login-icon">🎩</div>
+
+        <h2>Вход для ведущего</h2>
+
+        <p>Введите данные своей учётной записи</p>
+
+        <form id="hostLoginForm">
+
+            <label for="hostEmail">Электронная почта</label>
+
+            <input
+                type="email"
+                id="hostEmail"
+                placeholder="Введите почту"
+                required
+            >
+
+            <label for="hostPassword">Пароль</label>
+
+            <input
+                type="password"
+                id="hostPassword"
+                placeholder="Введите пароль"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Войти в кабинет →
+            </button>
+
+            <p id="loginError"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+<main class="host-dashboard" id="hostDashboard" hidden>
+
+    <div class="dashboard-heading">
+        <div class="eyebrow">СЕКРЕТНЫЙ ДОСТУП</div>
+        <h2>Кабинет ведущего</h2>
+        <p>Управление игровой комнатой</p>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>Код комнаты</span>
+            <strong id="roomCode">----</strong>
+            <button id="createRoom">
+    Создать комнату
+</button>
+
+<button id="copyRoomCode" disabled>
+    📋 Скопировать код
+</button>
+
+<button id="copyInviteLink" disabled>
+    🔗 Скопировать приглашение
+</button>
+
+<button id="newGame" class="gold-button" hidden>
+    ➕ Создать новую игру
+</button>
+        </div>
+
+        <div class="stat-card">
+            <span>Количество игроков</span>
+            <strong id="playerCount">0</strong>
+            <small>Ожидание участников</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Игровой раунд</span>
+            <strong id="roundNumber">0</strong>
+            <small id="gameStatus">Игра не началась</small>
+        </div>
+
+    </div>
+
+    <section class="phase-panel">
+        <div class="phase-icon" id="phaseIcon">🕰️</div>
+        <h2 id="phaseTitle">Ожидание игроков</h2>
+        <p id="phaseDescription">
+            Создайте комнату и пригласите участников
+        </p>
+        <div id="timerDisplay">00:00</div>
+    </section>
+
+    <div class="dashboard-grid">
+
+        <section class="dashboard-panel">
+            <h2>👥 Участники игры</h2>
+
+            <div id="playersList" class="players-list">
+                <p class="empty-state">
+                    Пока никто не подключился
+                </p>
+            </div>
+
+            <button id="startGame" class="gold-button" disabled>
+                Распределить роли и начать игру
+            </button>
+        </section>
+
+        <section class="dashboard-panel">
+            <h2>🎮 Управление игрой</h2>
+
+            <div class="control-grid">
+
+                <button id="nightButton" disabled>
+                    🌙 Начать ночь
+                </button>
+
+                <button id="dayButton" disabled>
+                    ☀️ Начать день
+                </button>
+
+                <button id="voteButton" disabled>
+                    🗳️ Голосование
+                </button>
+
+                <button id="timerButton" disabled>
+                    ⏳ Таймер
+                </button>
+
+                <button id="nextRound" disabled>
+                    🔄 Следующий раунд
+                </button>
+
+                <button id="endGame" disabled>
+                    🏁 Завершить игру
+                </button>
+
+            </div>
+        </section>
+
+    </div>
+
+<section class="dashboard-panel" id="nightPanel" hidden>
+
+    <h2>🌙 Ночные действия</h2>
+
+    <p id="nightProgress">
+        Ожидаем действий игроков...
+    </p>
+
+    <div id="hostNightActions"></div>
+
+</section>
+
+<section class="dashboard-panel" id="votePanel" hidden>
+
+    <h2>🗳️ Дневное голосование</h2>
+
+    <p id="voteProgress">
+        Ожидаем голоса игроков...
+    </p>
+
+    <div id="hostVotes"></div>
+
+    <h3>Текущие результаты</h3>
+
+    <div id="voteResults"></div>
+
+</section>
+
+    <section class="dashboard-panel game-log">
+        <h2>📋 Журнал событий</h2>
+
+        <div id="eventLog">
+            <p>Система готова к запуску.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 УмноШкола · Игровой клуб MAFIA
+</footer>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAFIA — Кабинет игрока</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="brand">УМНОШКОЛА | MAFIA</div>
+    <button id="soundToggle" class="sound-toggle">
+    🔇 Звук выключен
+</button>
+    <a href="index.html" class="back-link">← На главную</a>
+</header>
+
+<main class="player-dashboard">
+
+    <!-- Вход в комнату -->
+
+    <section id="joinScreen" class="join-panel">
+
+        <div class="eyebrow">СЕКРЕТНАЯ МИССИЯ</div>
+
+        <div class="player-avatar">🕵️</div>
+
+        <h2>Вступить в игру</h2>
+
+        <p>Город ждёт своего нового жителя...</p>
+
+        <form id="joinForm">
+
+            <label for="playerName">Твоё имя</label>
+
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Введите имя"
+                maxlength="25"
+                autocomplete="off"
+                required
+            >
+
+            <label for="roomInput">Код игровой комнаты</label>
+
+            <input
+                type="text"
+                id="roomInput"
+                placeholder="0000"
+                maxlength="4"
+                pattern="[0-9]{4}"
+                inputmode="numeric"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" class="join-button">
+                Присоединиться к игре →
+            </button>
+
+            <p id="joinError" class="error-message"></p>
+
+        </form>
+
+        <div class="join-hint">
+            Код комнаты можно получить у ведущего.
+        </div>
+
+    </section>
+
+    <!-- Ожидание начала игры -->
+
+    <section id="waitingScreen" hidden>
+
+        <div class="phase-panel">
+
+            <div class="phase-icon">⏳</div>
+
+            <h2>Ты в игре!</h2>
+
+            <p id="welcomePlayer"></p>
+
+            <p>Ожидаем остальных участников...</p>
+
+            <div class="loading-circle"></div>
+
+            <p>
+                Код комнаты:
+                <strong id="currentRoom">----</strong>
+            </p>
+
+        </div>
+
+        <section class="dashboard-panel">
+
+            <h2>Участники комнаты</h2>
+
+            <div id="waitingPlayers"></div>
+
+        </section>
+
+    </section>
+
+    <!-- Основной игровой экран -->
+
+    <section id="gameScreen" hidden>
+
+        <div class="player-game-header">
+
+            <span id="displayName"></span>
+
+            <span id="playerRound">Раунд 1</span>
+
+        </div>
+
+        <section class="role-card">
+
+            <div class="eyebrow">ТВОЯ СЕКРЕТНАЯ РОЛЬ</div>
+
+            <div id="roleIcon">❔</div>
+
+            <h2 id="roleName">Неизвестно</h2>
+
+            <p id="roleDescription">
+                Ожидайте распределения ролей
+            </p>
+
+            <div class="secret-warning">
+                🤫 Никому не показывай свою роль!
+            </div>
+
+        </section>
+
+        <section class="phase-panel">
+
+            <div id="playerPhaseIcon" class="phase-icon">🌙</div>
+
+            <h2 id="playerPhaseTitle">Город засыпает</h2>
+
+            <p id="playerPhaseDescription">
+                Ожидайте указаний ведущего
+            </p>
+
+            <div id="playerTimer">00:00</div>
+
+        </section>
+
+        <section class="dashboard-panel">
+
+            <h2 id="actionTitle">Твои действия</h2>
+
+            <div id="actionArea">
+                <p class="empty-state">
+                    Пока действий нет
+                </p>
+            </div>
+
+        </section>
+
+        <section class="dashboard-panel player-list-panel">
+
+            <h2>Жители города</h2>
+
+            <div id="gamePlayers"></div>
+
+        </section>
+
+    </section>
+
+    <!-- Завершение игры -->
+
+    <section id="resultScreen" hidden>
+
+        <div class="phase-panel">
+
+            <div class="phase-icon">🏆</div>
+
+            <h2 id="winnerTitle">Игра завершена!</h2>
+
+            <p id="winnerDescription"></p>
+
+            <a href="index.html" class="return-button" id="leaveFinishedGame">
+                Вернуться на главную
+            </a>
+
+        </div>
+
+        <section class="dashboard-panel">
+
+            <h2>Раскрытие ролей</h2>
+
+            <div id="finalRoles"></div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 УмноШкола · Игровой клуб MAFIA
+</footer>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
